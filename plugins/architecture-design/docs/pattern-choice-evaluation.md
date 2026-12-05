@@ -23,6 +23,11 @@
 - One new arm, `shipped3`: the skill as this change ships it now. 21 runs on Opus (3 on each new case, 1 on each earlier case), and 1 `none` run on each new case. Cost $9.17. 16 of the 23 runs carry at least one hand label (35 labels place an answer, 5 replace a rule's class), and one run has its structure pattern named by hand, so 128 of the 192 runs carry a hand label. No blind ranking.
 - A first pass of these 21 `shipped3` runs ($10.78) ran before the last change to the reply rules, which shortened the replies. It is not in the scores. It gave the same passes: 9 of 9 coverage, 8 of 8 back-test.
 
+**Access patterns**, on the branch that adds `patterns/access.md`. Reported under "Access patterns".
+
+- 8 new coverage cases, `cov-access-*`, one for each access pattern. Their answer block has three more lines: how callers prove who they are, where that is checked, and what decides permission.
+- One new arm, `access`: the skill with the access file, one commit before the last change to the reply rules. 16 runs on Opus (2 on each case) and 8 `none` runs (1 on each). Cost $10.12. 17 of the 24 runs carry a hand label, 30 of the 31 labels on lines the cases are not judged by, so 145 of the 216 runs carry a hand label.
+
 Evidence: [scores](pattern-choice-evaluation/scores.md), [cases](pattern-choice-evaluation/cases/), [hand labels](pattern-choice-evaluation/labels-override.json), [judge output](pattern-choice-evaluation/judge/), [harness](pattern-choice-evaluation/harness/), [back-test facts with quotes and URLs](pattern-choice-evaluation/backtest/index.md). The run outputs are not in the repository; the scores quote every answer line that carries a hand label, with the class the rule gave.
 
 ## Back-test: 8 published cases
@@ -116,6 +121,7 @@ All four pass 7 of the 8 cases; on cf-team-four-teams only `onefile` passes. No 
 - Provenance: 405 rows, 117 URLs. The online check finds 403 quotes on their pages; 2 pages refuse the download (HTTP 403); none is missing.
 - Combinations: 14 rules, each with a definition source; 7 have a public case, 7 do not.
 - These counts describe the rebuild. With "Serverless functions", rule 15 and 5 rows that the review of this change asked for, the catalogue has 40 patterns, 101 sourced lines and 15 rules, and the provenance has 435 rows and 127 URLs: 433 quotes found, the same 2 pages refused, none missing.
+- With the access file the catalogue has 50 patterns, 131 sourced lines and 22 rules, and the provenance has 776 rows and 257 URLs: 774 quotes found, the same 2 pages refused, none missing.
 - Since then Plug-in core and Service-based are back, each with sourced lines: 42 patterns, 107 sourced lines and 15 rules, and the provenance has 490 rows and 146 URLs: 488 quotes found, the same 2 pages refused, none missing.
 - **Gap that was open after the first round, closed in the third.** In 12 of 69 `full` runs the model added a shape of its own, as the method allows. In 7 of them the shape is "a few large services that share one database", which is the Service-based pattern, deleted at that time. It is the recommendation in 3 of 3 runs of the clean team case. Combination rule 4 still names this shape.
 
@@ -142,6 +148,7 @@ The first three rows are the first round's. The scores now count one second-roun
 - A keyword cannot tell a pattern that is recommended from one that is named and rejected on the same line. The scores quote the answers that `cov-serverless` is judged by, so that they can be read.
 - Four counts come from reading the run outputs, which are not in the repository: the pattern "read by hand" in 20 of 23 cases, the 12 and the 7 of 69 runs under the open gap, and the 15 of 23 `none` runs that list serverless.
 - The prototypes have 8 cases and 1 run each. The fix has 3 runs on one case and 1 run on three others. The `method` and `none` arms have 1 run per case.
+- The access cases were built from the access patterns' own "Fits when" lines, have 2 runs with the skill and 1 without, and ran one commit before the final reply rules. No earlier case was run again with the access file in the catalogue, so its effect on the other answers is not measured.
 - The third round has 1 run for each of its 15 earlier cases and no blind ranking. Its two new cases were built from the restored patterns' own "Fits when" lines, and each has 1 run without the skill.
 - Service-based has weaker definition sources than the other patterns: the slides of a conference talk, a news report of that talk and a university's lecture notes. The book that defines it could not be opened. Its cases are first-hand.
 - The second round has 1 run for 13 of its 15 earlier cases, and no blind ranking. Its new case was built from the new pattern's own "Fits when" line, and every arm passes it.
@@ -241,3 +248,19 @@ The three `shipped` runs agree on all seven lines. The case shows that the patte
 - **The replies are shorter and cost less.** The short form of the comparison brings a reply from 1,671 to 1,250 words and a run from $0.47 to $0.41, although each term now comes with its meaning. These runs cannot ask, so they print the comparison; in a conversation the skill prints less and offers the rest.
 - **The comparison of classes rests on hand labels more than before.** The plainer wording uses fewer of the words the keyword rules look for, so 25 of the 105 lines carry the earlier class by hand, given with the earlier answers in view. The scores list each one beside its answer.
 - **The two new cases show that the pattern is found, not that the catalogue is needed for it.** The run without the skill reaches the same shape on both. That matches the first round's finding for the back-test: the catalogue adds the name, the candidates and the reasons, not the class of the answer.
+
+## Access patterns
+
+24 runs on Opus on the 8 cases built for `patterns/access.md`. Each case is judged on one line of the answer block.
+
+| Check | Result |
+| --- | --- |
+| How callers prove who they are: API key, session kept by the server, token from an identity provider | The expected pattern in 6 of 6 runs with the skill and 3 of 3 without |
+| Where that is checked: at the gateway, on every call | 4 of 4 with the skill, 2 of 2 without |
+| What decides permission: roles, rules over attributes, relationships | 6 of 6 with the skill, 3 of 3 without |
+| The gateway case, on the same line | With the skill, 2 of 2: "services verify its signed identity token". Without: "services trust it" |
+| Cost of a run, median | $0.60 with the skill, $0.10 without |
+
+- **Every access pattern is recommended where its "Fits when" line holds,** with the skill and without it. As for the structure patterns, the cases do not separate the arms on the class of the answer.
+- **One difference is visible on the judged line.** In the gateway case the runs with the skill let each service verify the identity that the gateway passes on, which is what the catalogue's rule on gateways requires. The run without the skill lets the services trust the gateway. This is one case and one run without the skill.
+- **A case passes when the expected pattern is among those named on its line.** A line can name two: programs with keys and staff with sessions. The scores quote the class of every run.

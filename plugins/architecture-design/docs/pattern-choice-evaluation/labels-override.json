@@ -331,6 +331,71 @@
   "cf-team-three-teams/none/run-1": {
     "data": "one-database"
   },
+  "cov-access-apikey/access/run-2": {
+    "organisations": "tenant-model"
+  },
+  "cov-access-apikey/none/run-1": {
+    "structure": "one-deployable"
+  },
+  "cov-access-attributes/access/run-2": {
+    "structure": "one-deployable"
+  },
+  "cov-access-attributes/none/run-1": {
+    "copies": "redundant",
+    "data": "other"
+  },
+  "cov-access-everycall/access/run-1": {
+    "copies": "redundant",
+    "organisations": "tenant-model"
+  },
+  "cov-access-everycall/access/run-2": {
+    "channel edge": "other",
+    "copies": "other",
+    "flows": "other",
+    "organisations": "tenant-model"
+  },
+  "cov-access-everycall/none/run-1": {
+    "flows": "in-request"
+  },
+  "cov-access-gateway/access/run-1": {
+    "copies": "single",
+    "data": "database-per-service"
+  },
+  "cov-access-gateway/access/run-2": {
+    "copies": "single"
+  },
+  "cov-access-gateway/none/run-1": {
+    "copies": "redundant",
+    "flows": "in-request"
+  },
+  "cov-access-relationships/access/run-1": {
+    "data": "database-per-service",
+    "structure": "services"
+  },
+  "cov-access-relationships/access/run-2": {
+    "data": "one-database"
+  },
+  "cov-access-relationships/none/run-1": {
+    "flows": "in-request",
+    "organisations": "tenant-model",
+    "structure": "services"
+  },
+  "cov-access-roles/access/run-2": {
+    "flows": "in-request"
+  },
+  "cov-access-token/access/run-1": {
+    "callers": "provider-token",
+    "channel edge": "direct",
+    "data": "other"
+  },
+  "cov-access-token/access/run-2": {
+    "data": "other",
+    "structure": "services"
+  },
+  "cov-access-token/none/run-1": {
+    "data": "other",
+    "structure": "services"
+  },
   "cov-eventdriven/full/run-1": {
     "data": "one-database",
     "structure": "one-deployable"

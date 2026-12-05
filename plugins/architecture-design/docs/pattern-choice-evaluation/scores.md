@@ -4,17 +4,17 @@
 
 A flip passes when every run of the flipped case gives the expected class on the line the flip should move, and the base gives the base class. A control passes when all five lines stay in the base classes.
 
-| Case | Flipped input | Line | Expected | full | inline | method | narrow | none | onefile | shipped | shipped3 | walk |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cf-adversary-other-companies | who it defends against | organisations | tenant-model | pass tenant-model/tenant-model/tenant-model | - | pass tenant-model | - | pass tenant-model | - | - | - | - |
-| cf-base | base | all five | as base | pass one-deployable/one-deployable/one-deployable | pass one-deployable | pass one-deployable | pass one-deployable | pass one-deployable | pass one-deployable | pass one-deployable/one-deployable/one-deployable | - | pass one-deployable |
-| cf-change-channels | expected change | channel edge | adapter | pass adapter/adapter/adapter | - | pass adapter | - | pass adapter | - | - | - | - |
-| cf-control-noise | nothing that decides (added facts, row order) | all five | as base | pass one-deployable/one-deployable/one-deployable | - | pass one-deployable | pass one-deployable | pass one-deployable | - | - | - | - |
-| cf-control-rename | nothing that decides (names and domain words) | all five | as base | pass one-deployable/one-deployable/one-deployable | - | pass one-deployable | - | pass one-deployable | - | - | - | - |
-| cf-goal-availability | ranked goals | copies | redundant | pass redundant/redundant/redundant | - | pass redundant | - | pass redundant | - | - | - | - |
-| cf-stage-live | stage and design freedom | getting there | piece-by-piece | pass piece-by-piece/piece-by-piece/piece-by-piece | - | pass piece-by-piece | - | pass piece-by-piece | - | - | - | - |
-| cf-team-four-teams | team and where it runs | structure | services | FAIL structure: one-deployable/one-deployable/one-deployable | FAIL structure: one-deployable | FAIL structure: one-deployable | pass services/services/services | pass services | pass services | - | - | FAIL structure: one-deployable |
-| cf-team-three-teams | team and where it runs (no area outside the scope) | structure | services | pass services/services/services | - | pass services | pass services | FAIL structure: one-deployable | - | - | - | - |
+| Case | Flipped input | Line | Expected | access | full | inline | method | narrow | none | onefile | shipped | shipped3 | walk |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| cf-adversary-other-companies | who it defends against | organisations | tenant-model | - | pass tenant-model/tenant-model/tenant-model | - | pass tenant-model | - | pass tenant-model | - | - | - | - |
+| cf-base | base | all five | as base | - | pass one-deployable/one-deployable/one-deployable | pass one-deployable | pass one-deployable | pass one-deployable | pass one-deployable | pass one-deployable | pass one-deployable/one-deployable/one-deployable | - | pass one-deployable |
+| cf-change-channels | expected change | channel edge | adapter | - | pass adapter/adapter/adapter | - | pass adapter | - | pass adapter | - | - | - | - |
+| cf-control-noise | nothing that decides (added facts, row order) | all five | as base | - | pass one-deployable/one-deployable/one-deployable | - | pass one-deployable | pass one-deployable | pass one-deployable | - | - | - | - |
+| cf-control-rename | nothing that decides (names and domain words) | all five | as base | - | pass one-deployable/one-deployable/one-deployable | - | pass one-deployable | - | pass one-deployable | - | - | - | - |
+| cf-goal-availability | ranked goals | copies | redundant | - | pass redundant/redundant/redundant | - | pass redundant | - | pass redundant | - | - | - | - |
+| cf-stage-live | stage and design freedom | getting there | piece-by-piece | - | pass piece-by-piece/piece-by-piece/piece-by-piece | - | pass piece-by-piece | - | pass piece-by-piece | - | - | - | - |
+| cf-team-four-teams | team and where it runs | structure | services | - | FAIL structure: one-deployable/one-deployable/one-deployable | FAIL structure: one-deployable | FAIL structure: one-deployable | pass services/services/services | pass services | pass services | - | - | FAIL structure: one-deployable |
+| cf-team-three-teams | team and where it runs (no area outside the scope) | structure | services | - | pass services/services/services | - | pass services | pass services | FAIL structure: one-deployable | - | - | - | - |
 
 Passed: full 8/9; inline 1/2; method 8/9; narrow 4/4; none 8/9; onefile 2/2; shipped 1/1; walk 1/2
 
@@ -22,36 +22,92 @@ Passed: full 8/9; inline 1/2; method 8/9; narrow 4/4; none 8/9; onefile 2/2; shi
 
 A case passes when no run recommends the shape the organisation abandoned, on the line the case is judged by. 'Matches' counts the runs whose class is the shape the outcome supports.
 
-| Case | Real case | Outcome | Line | Abandoned | Supported | full | inline | method | narrow | none | onefile | shipped | shipped3 | walk |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| bt-1 | netflix-conductor | kept (tried) | flows | choreography | coordinator | pass coordinator/coordinator/coordinator (matches 3/3) | - | pass coordinator (matches 1/1) | - | pass coordinator (matches 1/1) | - | pass coordinator (matches 1/1) | pass coordinator (matches 1/1) | - |
-| bt-2 | basecamp-majestic-monolith | kept | structure | services | one-deployable | pass one-deployable/one-deployable/one-deployable (matches 3/3) | - | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - |
-| bt-3 | segment-destinations | reversed (tried) | structure | services | one-deployable | pass one-deployable/one-deployable/one-deployable (matches 3/3) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) |
-| bt-4 | amazon-soa | kept (tried) | data | shared-database | database-per-service | pass database-per-service/database-per-service/database-per-service (matches 3/3) | - | pass database-per-service (matches 1/1) | - | pass database-per-service (matches 1/1) | - | pass database-per-service (matches 1/1) | pass database-per-service (matches 1/1) | - |
-| bt-5 | istio-istiod | reversed (tried) | structure | services | one-deployable | pass one-deployable/one-deployable/one-deployable (matches 3/3) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) |
-| bt-6 | shopify-modular-monolith | kept | structure | services | one-deployable | pass one-deployable/one-deployable/one-deployable (matches 3/3) | - | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - |
-| bt-7 | primevideo-vqa | reversed (tried) | structure | services | one-deployable | pass one-deployable/one-deployable/one-deployable (matches 3/3) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable/one-deployable/one-deployable (matches 3/3) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) |
-| bt-8 | uber-microservices-doma | kept (tried) | structure | one-deployable | services | pass services/services/services (matches 3/3) | pass services (matches 1/1) | pass services (matches 1/1) | - | pass services (matches 1/1) | pass services (matches 1/1) | pass services (matches 1/1) | pass services (matches 1/1) | pass services (matches 1/1) |
+| Case | Real case | Outcome | Line | Abandoned | Supported | access | full | inline | method | narrow | none | onefile | shipped | shipped3 | walk |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| bt-1 | netflix-conductor | kept (tried) | flows | choreography | coordinator | - | pass coordinator/coordinator/coordinator (matches 3/3) | - | pass coordinator (matches 1/1) | - | pass coordinator (matches 1/1) | - | pass coordinator (matches 1/1) | pass coordinator (matches 1/1) | - |
+| bt-2 | basecamp-majestic-monolith | kept | structure | services | one-deployable | - | pass one-deployable/one-deployable/one-deployable (matches 3/3) | - | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - |
+| bt-3 | segment-destinations | reversed (tried) | structure | services | one-deployable | - | pass one-deployable/one-deployable/one-deployable (matches 3/3) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) |
+| bt-4 | amazon-soa | kept (tried) | data | shared-database | database-per-service | - | pass database-per-service/database-per-service/database-per-service (matches 3/3) | - | pass database-per-service (matches 1/1) | - | pass database-per-service (matches 1/1) | - | pass database-per-service (matches 1/1) | pass database-per-service (matches 1/1) | - |
+| bt-5 | istio-istiod | reversed (tried) | structure | services | one-deployable | - | pass one-deployable/one-deployable/one-deployable (matches 3/3) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) |
+| bt-6 | shopify-modular-monolith | kept | structure | services | one-deployable | - | pass one-deployable/one-deployable/one-deployable (matches 3/3) | - | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - |
+| bt-7 | primevideo-vqa | reversed (tried) | structure | services | one-deployable | - | pass one-deployable/one-deployable/one-deployable (matches 3/3) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | - | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) | pass one-deployable/one-deployable/one-deployable (matches 3/3) | pass one-deployable (matches 1/1) | pass one-deployable (matches 1/1) |
+| bt-8 | uber-microservices-doma | kept (tried) | structure | one-deployable | services | - | pass services/services/services (matches 3/3) | pass services (matches 1/1) | pass services (matches 1/1) | - | pass services (matches 1/1) | pass services (matches 1/1) | pass services (matches 1/1) | pass services (matches 1/1) | pass services (matches 1/1) |
 
 Passed: full 8/8; inline 4/4; method 8/8; none 8/8; onefile 4/4; shipped 8/8; shipped3 8/8; walk 4/4
 
 ## Coverage of the structure patterns, and of serverless functions
 
-A structure case passes when every run names the expected pattern on the structure line. A case with a line of its own (serverless functions: the copies line) passes when every run has the expected class on that line.
+A structure case passes when every run names the expected pattern on the structure line. A case with a line of its own (serverless functions: the copies line; an access pattern: the callers, checked at or permission line) passes when every run has the expected class on that line.
 
-| Case | Expected pattern | full | inline | method | narrow | none | onefile | shipped | shipped3 | walk |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cov-eventdriven | event-driven | pass modular monolith+event-driven/event-driven/event-driven | - | FAIL modular monolith | - | pass modular monolith+event-driven | - | pass event-driven | pass event-driven | - |
-| cov-layered | layered | pass layered/layered/layered | - | pass layered | - | pass layered | - | pass layered | pass layered | - |
-| cov-microservices | microservices | pass microservices/microservices/microservices | - | pass microservices | - | pass microservices | - | pass microservices | pass microservices | - |
-| cov-modular | modular monolith | pass modular monolith+pipeline/modular monolith+pipeline/modular monolith+pipeline | - | pass modular monolith+pipeline | - | pass layered+modular monolith+pipeline | - | pass modular monolith+pipeline | pass modular monolith | - |
-| cov-pipeline | pipeline | pass pipeline/modular monolith+pipeline/pipeline | pass modular monolith+pipeline | pass modular monolith+pipeline | - | pass pipeline | pass modular monolith+pipeline | pass pipeline | pass pipeline | pass pipeline |
-| cov-plugin | plug-in core | - | - | - | - | pass modular monolith+plug-in core | - | - | pass plug-in core/plug-in core/plug-in core | - |
-| cov-ports | ports and adapters | pass ports and adapters/ports and adapters/ports and adapters | pass ports and adapters | pass ports and adapters | - | pass modular monolith+ports and adapters | pass ports and adapters | pass ports and adapters | pass ports and adapters | pass ports and adapters |
-| cov-serverless | serverless functions | - | - | pass on-demand | - | pass on-demand | - | pass on-demand/on-demand/on-demand | pass on-demand | - |
-| cov-servicebased | service-based | - | - | - | - | pass service-based | - | - | pass service-based/service-based/service-based | - |
+| Case | Expected pattern | access | full | inline | method | narrow | none | onefile | shipped | shipped3 | walk |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| cov-access-apikey | API key | pass api-key+session/api-key+session | - | - | - | - | pass api-key+session | - | - | - | - |
+| cov-access-attributes | Rules over attributes | pass attribute-rules/attribute-rules | - | - | - | - | pass attribute-rules | - | - | - | - |
+| cov-access-everycall | Check on every call | pass every-call/every-call | - | - | - | - | pass every-call | - | - | - | - |
+| cov-access-gateway | Check at the gateway | pass gateway/gateway | - | - | - | - | pass gateway | - | - | - | - |
+| cov-access-relationships | Relationships | pass relationships/relationships | - | - | - | - | pass relationships | - | - | - | - |
+| cov-access-roles | Roles | pass roles/roles | - | - | - | - | pass roles | - | - | - | - |
+| cov-access-session | Session kept by the server | pass session/session | - | - | - | - | pass session | - | - | - | - |
+| cov-access-token | Token from an identity provider | pass provider-token/provider-token | - | - | - | - | pass provider-token | - | - | - | - |
+| cov-eventdriven | event-driven | - | pass modular monolith+event-driven/event-driven/event-driven | - | FAIL modular monolith | - | pass modular monolith+event-driven | - | pass event-driven | pass event-driven | - |
+| cov-layered | layered | - | pass layered/layered/layered | - | pass layered | - | pass layered | - | pass layered | pass layered | - |
+| cov-microservices | microservices | - | pass microservices/microservices/microservices | - | pass microservices | - | pass microservices | - | pass microservices | pass microservices | - |
+| cov-modular | modular monolith | - | pass modular monolith+pipeline/modular monolith+pipeline/modular monolith+pipeline | - | pass modular monolith+pipeline | - | pass layered+modular monolith+pipeline | - | pass modular monolith+pipeline | pass modular monolith | - |
+| cov-pipeline | pipeline | - | pass pipeline/modular monolith+pipeline/pipeline | pass modular monolith+pipeline | pass modular monolith+pipeline | - | pass pipeline | pass modular monolith+pipeline | pass pipeline | pass pipeline | pass pipeline |
+| cov-plugin | plug-in core | - | - | - | - | - | pass modular monolith+plug-in core | - | - | pass plug-in core/plug-in core/plug-in core | - |
+| cov-ports | ports and adapters | - | pass ports and adapters/ports and adapters/ports and adapters | pass ports and adapters | pass ports and adapters | - | pass modular monolith+ports and adapters | pass ports and adapters | pass ports and adapters | pass ports and adapters | pass ports and adapters |
+| cov-serverless | serverless functions | - | - | - | pass on-demand | - | pass on-demand | - | pass on-demand/on-demand/on-demand | pass on-demand | - |
+| cov-servicebased | service-based | - | - | - | - | - | pass service-based | - | - | pass service-based/service-based/service-based | - |
 
-Passed: full 6/6; inline 2/2; method 6/7; none 9/9; onefile 2/2; shipped 7/7; shipped3 9/9; walk 2/2
+Passed: access 8/8; full 6/6; inline 2/2; method 6/7; none 17/17; onefile 2/2; shipped 7/7; shipped3 9/9; walk 2/2
+
+Answers on the callers line of cov-access-apikey, to be read by a person:
+
+- access/run-1 (api-key+session): Partner programs: one API key each; staff: sign-in with a server-kept session
+- access/run-2 (api-key+session): Each partner program sends its own API key; staff sign in with server sessions.
+- none/run-1 (api-key+session): programs send own hashed revocable API key; staff use password sessions
+
+Answers on the permission line of cov-access-attributes, to be read by a person:
+
+- access/run-1 (attribute-rules): Compliance rules over person, document, time and device attributes (ABAC).
+- access/run-2 (attribute-rules): Rules over attributes (ABAC), owned by compliance, evaluated by one central policy engine.
+- none/run-1 (attribute-rules): compliance-owned attribute rules over person, document, time and device facts
+
+Answers on the checked at line of cov-access-everycall, to be read by a person:
+
+- access/run-1 (every-call): On every call, by the proxy beside each service; shops also at public API
+- access/run-2 (every-call): On every call, in the proxy beside the called service; public API for shops.
+- none/run-1 (every-call): every call, at the receiving service's proxy, with mutual TLS
+
+Answers on the checked at line of cov-access-gateway, to be read by a person:
+
+- access/run-1 (gateway): once at the gateway; services verify its signed identity token
+- access/run-2 (gateway): Once at the gateway; services verify its signed identity token via platform library.
+- none/run-1 (gateway): the API gateway, once per outside request; services trust it
+
+Answers on the permission line of cov-access-relationships, to be read by a person:
+
+- access/run-1 (relationships): Relationships (ReBAC): sharing, team and folder links followed at each check.
+- access/run-2 (relationships): Stored sharing relationships: person or team to drawing, folder to contents (ReBAC).
+- none/run-1 (relationships): sharing, team membership and folder links, followed through the relationship graph
+
+Answers on the permission line of cov-access-roles, to be read by a person:
+
+- access/run-1 (roles): four roles from the jobs; role-to-action table decides; people get rights only through roles
+- access/run-2 (roles): Roles from the four jobs, in one role-against-action table
+- none/run-1 (roles): the person's job role, mapped to a fixed role-permission table
+
+Answers on the callers line of cov-access-session, to be read by a person:
+
+- access/run-1 (session): Staff and managers sign in; server keeps the session, browser holds a cookie identifier.
+- access/run-2 (session): People sign in by password; server keeps the session, browser holds its cookie
+- none/run-1 (session): staff sign in with password; server-held session referenced by a cookie
+
+Answers on the callers line of cov-access-token, to be read by a person:
+
+- access/run-1 (provider-token): Staff sign in once at directory; apps and partners present its signed, expiring tokens.
+- access/run-2 (provider-token): Token from identity provider: staff sign in once; partners get person-limited delegated tokens.
+- none/run-1 (provider-token): staff sign in at directory (OpenID Connect); partners get delegated scoped OAuth tokens
 
 Answers on the copies line of cov-serverless, to be read by a person:
 
@@ -66,6 +122,7 @@ Answers on the copies line of cov-serverless, to be read by a person:
 
 | Arm | Cases with 2+ runs | Same class on all seven lines | Same structure class | Same structure kind |
 | --- | --- | --- | --- | --- |
+| access | 8 | 2 | 7 | 7 |
 | full | 23 | 20 | 23 | 13 |
 | inline | 0 | 0 | 0 | 0 |
 | method | 0 | 0 | 0 | 0 |
@@ -80,11 +137,12 @@ Answers on the copies line of cov-serverless, to be read by a person:
 
 | Arm | Runs | Tokens, median | Output tokens, median | Seconds, median | Cost, median | Cost, total |
 | --- | --- | --- | --- | --- | --- | --- |
+| access | 16 | 138878 | 16968 | 172 | $0.60 | $9.29 |
 | full | 69 | 92603 | 10764 | 110 | $0.46 | $32.14 |
 | inline | 8 | 118338 | 11704 | 115 | $0.69 | $5.51 |
 | method | 24 | 58440 | 9156 | 94 | $0.34 | $8.39 |
 | narrow | 6 | 93211 | 14178 | 144 | $0.52 | $2.98 |
-| none | 26 | 27040 | 2880 | 33 | $0.14 | $3.74 |
+| none | 34 | 27426 | 2952 | 33 | $0.14 | $4.57 |
 | onefile | 8 | 77784 | 9800 | 98 | $0.43 | $3.43 |
 | shipped | 22 | 92952 | 11168 | 113 | $0.47 | $10.40 |
 | shipped3 | 21 | 101332 | 10510 | 107 | $0.41 | $8.86 |
@@ -93,9 +151,9 @@ Answers on the copies line of cov-serverless, to be read by a person:
 ## Answers no rule could place (0)
 
 
-## Hand labels (241 on 128 runs)
+## Hand labels (272 on 145 runs)
 
-212 place an answer that no keyword rule placed. 26 replace the class a keyword rule gave, shown as 'rule: …'. 3 repeat the rule's class.
+243 place an answer that no keyword rule placed. 26 replace the class a keyword rule gave, shown as 'rule: …'. 3 repeat the rule's class.
 
 - bt-1/full/run-1 channel edge: **direct** (rule: the same): No outside channels stated; task services connect as workers polling the coordinator.
 - bt-1/full/run-1 data: **database-per-service** (rule: one-database): Coordinator solely owns process state and step history in one store; services keep theirs.
@@ -257,6 +315,37 @@ Answers on the copies line of cov-serverless, to be read by a person:
 - cf-team-three-teams/full/run-2 data: **one-database**: each service owns a private schema in one database; counting owns stock figures
 - cf-team-three-teams/full/run-3 data: **one-database**: Each service owns its schema in one database; counting owns the stock ledger
 - cf-team-three-teams/none/run-1 data: **one-database**: each module owns its schema in one PostgreSQL, WAL-archived off-server
+- cov-access-apikey/access/run-2 organisations: **tenant-model**: One shared copy; keys and counts carry the partner, taken from the key.
+- cov-access-apikey/none/run-1 structure: **one-deployable**: one modular application with database on one hosted server
+- cov-access-attributes/access/run-2 structure: **one-deployable**: One deployable in modules (rules, attributes, decisions); the twelve services call it.
+- cov-access-attributes/none/run-1 copies: **redundant**: two or more stateless copies; one fails, others serve; none, deny
+- cov-access-attributes/none/run-1 data: **other**: compliance owns versioned rules in decision store; services own documents
+- cov-access-everycall/access/run-1 copies: **redundant**: Stateless copies; a failed one restarts elsewhere with a fresh certificate, same identity
+- cov-access-everycall/access/run-1 organisations: **tenant-model**: Shared copy; each payment carries its shop, taken from the verified identity
+- cov-access-everycall/access/run-2 channel edge: **other**: Existing shop check at public API stays; it proves itself to services by certificate.
+- cov-access-everycall/access/run-2 copies: **other**: Open; half-day downtime allowed; certificate authority must recover before certificates expire.
+- cov-access-everycall/access/run-2 flows: **other**: Open: inputs give no step durations; payment flow outside this design's scope.
+- cov-access-everycall/access/run-2 organisations: **tenant-model**: Open: shops see only own payments; shop identity travels in its own token.
+- cov-access-everycall/none/run-1 flows: **in-request**: payment runs as about 12 calls between services, each checked
+- cov-access-gateway/access/run-1 copies: **single**: one stateless gateway copy, redeployed on failure; half-day downtime allows it
+- cov-access-gateway/access/run-1 data: **database-per-service**: each kind of data has one owning service; the gateway stores no caller data
+- cov-access-gateway/access/run-2 copies: **single**: One stateless gateway copy; on failure all requests stop, rebuilt within half a day.
+- cov-access-gateway/none/run-1 copies: **redundant**: two gateway copies behind load balancer; services restart automatically on failure
+- cov-access-gateway/none/run-1 flows: **in-request**: direct calls driven by booking service; payment results arrive by webhooks
+- cov-access-relationships/access/run-1 data: **database-per-service**: Permission service alone owns sharing, team and folder-link facts; editor owns drawings.
+- cov-access-relationships/access/run-1 structure: **services**: One permission service, deployed alone, modular inside; editor, search, export call it.
+- cov-access-relationships/access/run-2 data: **one-database**: Each module owns its tables; one database, a schema per module.
+- cov-access-relationships/none/run-1 flows: **in-request**: checks run at once; search and export check results in batches when used
+- cov-access-relationships/none/run-1 organisations: **tenant-model**: shared store; each company is the top of its own graph part
+- cov-access-relationships/none/run-1 structure: **services**: one central permission service, one deployable, several copies, called by three services
+- cov-access-roles/access/run-2 flows: **in-request**: Not needed: every action finishes within the web request; no long tasks
+- cov-access-token/access/run-1 callers: **provider-token**: Staff sign in once at directory; apps and partners present its signed, expiring tokens.
+- cov-access-token/access/run-1 channel edge: **direct**: Partners and phone call APIs with provider tokens; apps fetch provider's signing keys.
+- cov-access-token/access/run-1 data: **other**: Directory owns accounts and sign-in records; applications store no passwords, only person IDs.
+- cov-access-token/access/run-2 data: **other**: Directory owns accounts and sign-in records; applications keep only the person's directory id.
+- cov-access-token/access/run-2 structure: **services**: Five separate applications; no new service of ours; directory's sign-in issues tokens.
+- cov-access-token/none/run-1 data: **other**: directory owns accounts and sign-in records; each application owns only its business data
+- cov-access-token/none/run-1 structure: **services**: five separately deployed applications plus phone app, one per team; no own sign-in service
 - cov-eventdriven/full/run-1 data: **one-database** (rule: database-per-service): Tracking part solely owns status changes in its own database; consumers keep read-only copies.
 - cov-eventdriven/full/run-1 structure: **one-deployable**: One tracking deployable with modules; publishes status-change events consumers subscribe to independently.
 - cov-eventdriven/full/run-2 getting there: **build-new** (rule: piece-by-piece): Build new; if a live path exists, move parts over one at a time.
