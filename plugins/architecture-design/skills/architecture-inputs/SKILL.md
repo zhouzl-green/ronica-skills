@@ -45,7 +45,7 @@ If the request is ambiguous, ask.
 - **Label every line with its source.** A line without a label is treated as invented. Four labels:
   - `said`: the user's own statement, with the date. A dated answer by the user that a document records counts: `[said 2026-11-15, in docs/x.md]`. A recorded answer with no date, or with no named person, is `found`.
   - `found`: a path, with the document's date if it has one, or `undated`. A decision in a design document counts as the user's only if the document records that they accepted it; otherwise write `found, proposed`.
-  - `default`: your assumption, unconfirmed, with its cost. What you concluded from a statement is a `default`, however likely: a data set, a role, a step or a place that the user did not name is not `said`. A `said` line keeps the strength of the statement: "more than 100 users is unlikely" does not become "never more than 100".
+  - `default`: your assumption, unconfirmed, with its cost. What you concluded from a statement is a `default`, however likely: a data set, a role, a step or a place that the user did not name is not `said`. A `said` line keeps the strength of the statement: "more than 100 users is unlikely" does not become "never more than 100", and "two dispatchers edit at the same time" does not become "there are two dispatchers".
   - `gap`: nothing known and no sensible default. Name the source or the person who would have it.
 - **A statement may settle only part of a line.** Label the part it settles `said` and leave the rest `default` or `gap`. "Only our own staff use it, through the chat app" says who the users are. It does not say what the design guards against: record it under Users, and the "Defends against" line stays `default` or `gap`, with a narrower assumption. When a statement does answer part of a gate line, keep that part on the line and put what is still unknown below it, as an indented `- ` item with its own label. The page stays a `Draft` while such an item is a `default` or a `gap`: the gate item is not settled until the owner has answered all of it.
 - **Read back, do not re-ask.** If a source answers a question, write the answer and its source. Ask for confirmation only when the line is one the gate below requires to be confirmed.
@@ -101,6 +101,8 @@ The page says `Ready for design` only when all four hold. Otherwise it says `Dra
 4. Every remaining `default` shows its cost.
 
 These four are the ones a designer most often guesses wrong, and they decide the structure. A wrong guess elsewhere costs a section; a wrong guess here costs the design.
+
+The status line names who gave the four answers. It does not say that anyone approved the page: nobody has, until they say so.
 
 A run that cannot ask the user reaches `Ready for design` only if the sources already hold the user's own dated statements for all four. That is rare, and a `Draft` with ordered questions is the expected result of such a run.
 
