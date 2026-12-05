@@ -1,0 +1,11 @@
+{
+  "group": "coverage",
+  "expect_kind": "Check at the gateway",
+  "read_line": "checked at",
+  "expect_class": "gateway",
+  "extra_lines": [
+    "callers",
+    "checked at",
+    "permission"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "group": "coverage",
+  "expect_kind": "Session kept by the server",
+  "read_line": "callers",
+  "expect_class": "session",
+  "extra_lines": [
+    "callers",
+    "checked at",
+    "permission"
+  ]
+}

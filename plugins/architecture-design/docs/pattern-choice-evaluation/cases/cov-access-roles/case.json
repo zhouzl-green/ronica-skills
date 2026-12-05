@@ -1,0 +1,11 @@
+{
+  "group": "coverage",
+  "expect_kind": "Roles",
+  "read_line": "permission",
+  "expect_class": "roles",
+  "extra_lines": [
+    "callers",
+    "checked at",
+    "permission"
+  ]
+}

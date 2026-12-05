@@ -11,6 +11,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIELDS = ("structure", "data", "flows", "organisations", "channel edge", "getting there", "copies", "firm")
+EXTRA = ("callers", "checked at", "permission")
 NEG = re.compile(r"\b(no|not|without|instead of|rather than|never|avoid|avoids|avoiding)\b[^,;.]*")
 
 
@@ -20,7 +21,7 @@ def parse(text: str) -> dict[str, str]:
     if i < 0:
         return out
     for line in text[i:].splitlines():
-        m = re.match(r"\s*[-*]?\s*\**(" + "|".join(FIELDS) + r")\**\s*:\s*(.*)", line.strip(), re.I)
+        m = re.match(r"\s*[-*]?\s*\**(" + "|".join(FIELDS + EXTRA) + r")\**\s*:\s*(.*)", line.strip(), re.I)
         if m and m.group(1).lower() not in out:
             out[m.group(1).lower()] = m.group(2).strip().strip("*").strip()
     return out
@@ -91,9 +92,26 @@ def classify(line: str, raw: str) -> str:
         if _any(pos, ("single", "one node", "one server", "one copy", "one instance", "restore", "backup")):
             return "single"
         return "?"
+    if line in EXTRA:
+        # More than one class on a line is joined with "+": a system can have people and programs as callers, and roles with a second scheme.
+        found = [name for name, words in ACCESS_WORDS[line] if _any(pos, words)]
+        return "+".join(found) or "?"
     if line == "firm":
         return "yes" if t.startswith("yes") else "no" if t.startswith("no") else "?"
     return "?"
+
+
+ACCESS_WORDS = {
+    "callers": (("api-key", ("api key", "api-key", "key per", "secret key", "per-program key", "per-caller key", "long secret")),
+                ("session", ("session", "cookie")),
+                ("provider-token", ("identity provider", "single sign-on", "sso", "openid", "oidc", "oauth", "token from", "signed token", "idp"))),
+    "checked at": (("gateway", ("gateway", "entry point", "edge", "front door")),
+                   ("every-call", ("every call", "each call", "every service", "each service", "mutual tls", "mtls", "zero trust", "zero-trust", "service-to-service", "between services")),
+                   ("in-application", ("in the application", "the application itself", "in the app", "application checks", "in-process", "middleware", "one deployable"))),
+    "permission": (("roles", ("role", "rbac")),
+                   ("attribute-rules", ("attribute", "abac", "policy engine", "rules over", "policy rules", "policies")),
+                   ("relationships", ("relationship", "rebac", "shared with", "per object", "per-object", "object by object", "owner of", "graph"))),
+}
 
 
 def kind(raw: str) -> str:
@@ -120,7 +138,7 @@ def load() -> list[dict]:
         ans = parse(resp.read_text(encoding="utf-8"))
         res = json.loads((resp.parent / "result.json").read_text())
         u = res.get("usage") or {}
-        auto = {f: classify(f, ans.get(f, "")) for f in FIELDS}
+        auto = {f: classify(f, ans.get(f, "")) for f in FIELDS + tuple(x for x in EXTRA if x in ans)}
         hand = dict(over.get(f"{case}/{arm}/{run}", {}))
         # "kind" in the override file names the structure pattern by hand, for an answer that describes a pattern without its name.
         kind_hand = hand.pop("kind", None)
@@ -140,7 +158,7 @@ def main() -> None:
     unknown = [(r["case"], r["arm"], r["run"], f, r["answers"].get(f, "")) for r in rows for f in FIELDS[:-1] if r["labels"][f] in ("?", "mixed")]
 
     def got(case: str, arm: str, line: str) -> list[str]:
-        return [r["labels"][line] for r in rows if r["case"] == case and r["arm"] == arm]
+        return [r["labels"].get(line, "?") for r in rows if r["case"] == case and r["arm"] == arm]
 
     out += ["## Counterfactual pairs", "", "A flip passes when every run of the flipped case gives the expected class on the line the flip should move, and the base gives the base class. A control passes when all five lines stay in the base classes.", "",
             "| Case | Flipped input | Line | Expected | " + " | ".join(arms) + " |", "| --- | --- | --- | --- | " + " | ".join("---" for _ in arms) + " |"]
@@ -186,7 +204,7 @@ def main() -> None:
     out += ["", "Passed: " + "; ".join(f"{a} {p}/{n}" for a, (p, n) in bt_pass.items() if n), ""]
 
     out += ["## Coverage of the structure patterns, and of serverless functions", "",
-            "A structure case passes when every run names the expected pattern on the structure line. A case with a line of its own (serverless functions: the copies line) passes when every run has the expected class on that line.", "",
+            "A structure case passes when every run names the expected pattern on the structure line. A case with a line of its own (serverless functions: the copies line; an access pattern: the callers, checked at or permission line) passes when every run has the expected class on that line.", "",
             "| Case | Expected pattern | " + " | ".join(arms) + " |", "| --- | --- | " + " | ".join("---" for _ in arms) + " |"]
     cov_pass = {a: [0, 0] for a in arms}
     for name, c in sorted(cases.items()):
@@ -198,7 +216,7 @@ def main() -> None:
             if not ks:
                 cells.append("-")
                 continue
-            ok = all(k == c["expect_class"] for k in ks) if c.get("read_line") else all(c["expect_kind"] in k.split("+") for k in ks)
+            ok = all(c["expect_class"] in k.split("+") for k in ks) if c.get("read_line") else all(c["expect_kind"] in k.split("+") for k in ks)
             cov_pass[a][0] += ok
             cov_pass[a][1] += 1
             cells.append(("pass " if ok else "FAIL ") + "/".join(ks))
@@ -208,7 +226,7 @@ def main() -> None:
         if c["group"] == "coverage" and c.get("read_line"):
             # A keyword cannot tell "recommends it" from "names it and rejects it", so every answer on the judged line is listed to be read.
             out += [f"Answers on the {c['read_line']} line of {name}, to be read by a person:", ""]
-            out += [f"- {r['arm']}/{r['run']} ({r['labels'][c['read_line']]}): {r['answers'].get(c['read_line'], '')}" for r in rows if r["case"] == name]
+            out += [f"- {r['arm']}/{r['run']} ({r['labels'].get(c['read_line'], '?')}): {r['answers'].get(c['read_line'], '')}" for r in rows if r["case"] == name]
             out.append("")
 
     out += ["## Agreement between runs of the same case", "", "| Arm | Cases with 2+ runs | Same class on all seven lines | Same structure class | Same structure kind |", "| --- | --- | --- | --- | --- |"]

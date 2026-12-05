@@ -1,4 +1,4 @@
-"""Write one case per structure pattern of the catalogue: inputs that match that pattern's sourced 'Fits when' line."""
+"""Write one case per structure pattern of the catalogue, one for serverless functions and one per access pattern: inputs that match that pattern's sourced 'Fits when' line."""
 import json
 import pathlib
 import sys
@@ -211,6 +211,101 @@ CASES = {
 }
 # Cases that are not judged by the structure pattern: the line of the RESULT block to read, and the class it must have.
 JUDGED_BY = {"cov-serverless": {"read_line": "copies", "expect_class": "on-demand"}}
+# Cases for patterns/access.md. Each is judged on one of three extra lines of the RESULT block: callers, checked at, permission.
+ACCESS = {
+    "cov-access-apikey": ("API key", "callers", "api-key", dict(
+        name="Tidegauge", goal="partner companies read our river-level readings from their own programs, and we know which program reads how much", outcome="Fewer overloads | hours a month the readings are slow because one caller floods us | about 6 | 0",
+        users=rows("Programs run by partner companies: flood-warning services, insurers, universities | 300 programs | yes | an API on the internet", "Our own staff who look after the partners | 4 | no | an internal page"),
+        flows=flows("**Read readings**: a partner's program asks for the readings of some stations for some days, many times an hour. No person signs in. Unhappy paths: one partner's program asks 100 times too often; a partner's secret ends up in a public code repository."),
+        does="serving readings to partners' programs, counting each program's requests, and limiting or cutting off a program", notdoing="pages for the public; payments",
+        data=rows("Readings | this system | 2 million a day | 20 years | every partner", "Each partner's request counts | this system | 300 programs | 2 years | our staff and that partner"),
+        goals=nums("We know which program made each request, so that it can be counted, limited or cut off", "A partner's secret that leaks is withdrawn within minutes, without touching the other 299 programs", "Simple to run: nothing more than the application and its database"),
+        defends="a partner's program that overloads us; unknown callers copying all the data", exposed="the API, on the internet",
+        external="none", runs="one server at a hosting company; one developer looks after it", team="one team of three developers",
+        changes=rows("More partner programs | likely | 100 a year", "People signing in to see pages of their own | unlikely | none", "A second application of ours that shares the callers | unlikely | none", "Other companies run their own copy | unlikely | none"),
+        term="program | software a partner runs that calls the API without a person")),
+    "cov-access-session": ("Session kept by the server", "callers", "session", dict(
+        name="Rotaleaf", goal="shift managers plan the rota in one place, and a person who leaves the company is out of it at once", outcome="No access after leaving | leavers still able to open the rota a day later | about 3 a month | 0",
+        users=rows("Shift managers and staff of our care homes | 600 | no | a web page, in a browser"),
+        flows=flows("**Plan and swap shifts**: a manager publishes the rota; staff sign in, see their shifts and ask for swaps. Unhappy paths: a staff member is dismissed while signed in on a phone; a shared computer in the staff room is left signed in."),
+        does="sign-in, the rota and swaps, in one application", notdoing="payroll; any second application",
+        data=rows("Rotas and swap requests | this system | 40,000 shifts a year | 3 years | the staff of the same care home"),
+        goals=nums("A manager ends a person's access and it stops within a minute, on every device where that person is signed in", "One application and nothing else to run or buy", "Staff stay signed in for a working day without typing the password again"),
+        defends="a former employee who is still signed in; a signed-in browser left open on a shared computer", exposed="the web page, on the internet",
+        external="none", runs="one server at a hosting company; one developer looks after it", team="one team of two developers",
+        changes=rows("A second application that should share the sign-in | unlikely | none", "Programs of other companies calling it | unlikely | none", "Sign-in through the company directory | possible | in two years", "More care homes | likely | two a year"),
+        term="leaver | a person whose work at the company has ended")),
+    "cov-access-token": ("Token from an identity provider", "callers", "provider-token", dict(
+        name="Quillmark", goal="staff sign in once and reach all five of our applications, and no application of ours keeps a password", outcome="One sign-in | times a day a member of staff types a password | about 6 | 1",
+        users=rows("Our own staff | 2,500 | no | five web applications and a phone app, each built by a different team", "Applications of two partner companies that act for a member of our staff | 2 | yes | our APIs"),
+        flows=flows("**Work across applications**: a member of staff signs in in the morning and moves between ordering, stock, invoices, reports and the help desk. Unhappy paths: a person leaves the company; a partner's application must read that person's orders without ever seeing the password."),
+        does="sign-in for the five applications, the phone app and the two partner applications", notdoing="what each person may do inside an application; each application decides that itself",
+        data=rows("Accounts and sign-in records | the company directory, which already offers sign-in for other software | 2,500 accounts | 2 years | the security team"),
+        goals=nums("One sign-in covers all five applications and the phone app", "No application of ours stores or sees a password, and a partner's application acts for a person without getting it", "A sixth application joins without a change to the other five"),
+        defends="a stolen password being tried against each application; a partner's application doing more than the person allowed", exposed="the applications and the APIs, on the internet",
+        external="the company directory, run by the IT department; the two partners' applications", runs="the company's cloud account; the IT department runs the directory", team="five teams of four to six developers, one for each application",
+        changes=rows("More applications | likely | one or two a year", "More partner applications | likely | this year", "Automated jobs that call the APIs without a person | possible | next year", "The directory is replaced | unlikely | none"),
+        term="directory | the company's list of staff accounts")),
+    "cov-access-gateway": ("Check at the gateway", "checked at", "gateway", dict(
+        name="Ferrywise", goal="every request from outside is checked the same way, and the product teams stop building that check themselves", outcome="Fewer faults in the check | incidents a year caused by a service checking callers wrongly | 2 | 0",
+        users=rows("Travellers | 400,000 accounts | no | web and phone apps, through one public API", "Our own staff | 60 | no | internal pages"),
+        flows=flows("**Book a crossing**: search, book, pay, change a booking, board. Each step is served by a different service. Unhappy paths: the booking service accepted a request that the timetable service would have refused, because each checks the caller in its own way."),
+        does="one check of the caller for the nine services behind the public API", notdoing="deciding what a signed-in traveller may do with a single booking; the booking service keeps that",
+        data=rows("Bookings, payments, timetables, tickets | one owning service each | 3 million bookings a year | 7 years | the traveller and our staff"),
+        goals=nums("A request from outside is checked once, in one place, in the same way for all nine services", "The three product teams neither build nor maintain the check; the platform team, which has the security skill, owns it", "No more than one extra part to run"),
+        defends="outsiders on the internet: unknown callers, stolen sign-ins, floods of requests", notdefends="an attacker who is already inside our private network; our own staff with production access", exposed="the public API, on the internet; the nine services are on a private network that nothing outside can reach",
+        external="the payment provider", runs="the company's cloud account; a platform team of four runs the shared parts", team="three product teams of five developers, and the platform team",
+        changes=rows("More services behind the API | likely | two a year", "A second public API for partner companies | possible | next year", "A rule that calls inside the private network must be checked too | unlikely | none"),
+        term="platform team | the team that runs the parts all services share")),
+    "cov-access-everycall": ("Check on every call", "checked at", "every-call", dict(
+        name="Vaultmere", goal="if one service is taken over, the attacker reaches only what that service is allowed to call", outcome="Smaller reach | services an attacker could call from one taken-over service | all 40 | the 2 or 3 that service needs",
+        users=rows("Shops that take card payments | 9,000 | yes | a public API", "Our own staff | 120 | some | internal pages"),
+        flows=flows("**Take a payment**: a shop's request passes through fraud checks, the card networks, the ledger and notifications, about 12 calls between services. Unhappy paths: a service with a known fault is taken over from outside; a service is restarted on another machine with another address."),
+        does="the calls between the 40 services", notdoing="the check of shops at the public API, which exists and stays",
+        data=rows("Card payments and ledger lines | the ledger service | 60 million payments a year | 10 years | the shop and our finance staff"),
+        goals=nums("A service accepts a call only from the services that are allowed to call it, and can tell which service is calling", "A taken-over service or a machine inside the network gains nothing from being inside", "The product teams add little code for it: the platform team's shared proxy does the proving"),
+        defends="an attacker who has taken over one service or one machine inside the network; an outsider at the public API", notdefends="our own staff with production access acting in bad faith", exposed="the public API, on the internet; the calls between services, to anything that gets inside the network",
+        external="the card networks; the payment-card security standard, whose auditor asks for this", runs="the company's cloud account, where services move between machines and addresses many times a day; a platform team of eight runs deployment, monitoring and a proxy beside every service", team="ten product teams and the platform team",
+        changes=rows("More services | likely | ten a year", "A second cloud region | possible | in two years", "Fewer services | unlikely | none"),
+        term="taken over | controlled by an attacker through a fault in its code")),
+    "cov-access-roles": ("Roles", "permission", "roles", dict(
+        name="Clinicdesk", goal="each member of the clinic's staff sees and does what the job needs, and the yearly audit can read who may do what", outcome="A readable audit | days the yearly review of access takes | 10 | 1",
+        users=rows("Receptionists, nurses, doctors and one administrator of our own clinic | 45 | no | a web page on the clinic's network"),
+        flows=flows("**See a patient**: reception books the visit; a nurse records measurements; a doctor writes the notes and the prescription; the administrator corrects bookings. Unhappy paths: a receptionist opens clinical notes; a nurse who becomes a doctor keeps the old rights."),
+        does="what each kind of staff may see and do", notdoing="patients signing in; any sharing of a single record with a chosen person",
+        data=rows("Bookings | this system | 30,000 a year | 10 years | all staff", "Clinical notes and prescriptions | this system | 30,000 a year | 10 years | nurses and doctors only"),
+        goals=nums("What a person may do follows from the job: receptionist, nurse, doctor or administrator", "The auditor reads on one page who may do what", "When a person changes job, one change moves all their rights"),
+        defends="staff seeing or changing what their job does not need", exposed="the web page, on the clinic's network only",
+        external="none", runs="one server in the clinic; an outside technician looks after it", team="one team of three developers",
+        changes=rows("Staff join, leave or change job | likely | every month", "A fifth kind of staff | possible | in two years", "Rights that depend on the time of day, the place or the single patient | unlikely | none", "A second clinic that must not see this clinic's patients | unlikely | none"),
+        term="kind of staff | receptionist, nurse, doctor or administrator")),
+    "cov-access-attributes": ("Rules over attributes", "permission", "attribute-rules", dict(
+        name="Tradegate", goal="who may open a trading document is decided by one set of rules that the compliance team owns and changes without waiting for a release", outcome="Faster rule changes | days from a new compliance rule to its use in every service | about 30 | 1",
+        users=rows("Traders, analysts and compliance staff of our own bank | 3,000 | no | internal web applications", "The compliance team that writes the rules | 6 | no | their own editor for rules"),
+        flows=flows("**Open a document**: a person asks for a research note or an order record; the answer depends on the person's desk and country, the document's classification and client, whether the market is open, and whether the device belongs to the bank. Unhappy paths: a new rule forbids one desk a class of documents from tomorrow; two services answer the same request differently."),
+        does="the decision whether a person may open or change a document, for twelve services", notdoing="sign-in, which exists; sharing a document with a chosen person",
+        data=rows("Research notes and order records | the service that produces each | 5 million documents | 10 years | decided by the rules", "The rules | the compliance team | about 200 rules | 10 years | compliance and audit"),
+        goals=nums("A decision can use many facts at once: the person's desk and country, the document's classification, the time and the device", "The compliance team changes a rule without a release of any service, and the change is in force everywhere the same day", "All twelve services give the same answer to the same request"),
+        defends="staff opening documents their desk, country or the hour forbids", exposed="the internal applications, on the bank's network",
+        external="the staff directory; the market calendar", runs="the bank's own data centre; an operations team of ten", team="six teams of seven developers",
+        changes=rows("New rules and changed rules | likely | every month", "New facts a rule may use, such as the client's country | likely | twice a year", "People sharing a single document with a colleague of their choice | unlikely | none", "Fewer than three kinds of user | unlikely | none"),
+        term="classification | the label that says how restricted a document is")),
+    "cov-access-relationships": ("Relationships", "permission", "relationships", dict(
+        name="Sketchbay", goal="people share a drawing or a folder with exactly the people and teams they choose, and every part of the product agrees on who may see it", outcome="No wrong answers | support cases a month where search or export showed a drawing its owner had not shared | about 15 | 0",
+        users=rows("Designers and their colleagues at customer companies | 200,000 | no | a web application"),
+        flows=flows("**Share**: a designer shares one drawing with a colleague, or a folder with a team; everything inside the folder follows. Unhappy paths: a person is removed from a team and must lose the team's folders at once; search shows a drawing that the editor refuses to open."),
+        does="who may view or edit each drawing and folder, for the editor, search and export services", notdoing="sign-in, which exists",
+        data=rows("Drawings and folders | the editor service | 80 million drawings | while the account exists | whoever the owner shared them with", "Who shared what with whom, and who is in which team | this system | 500 million facts | while the account exists | the services"),
+        goals=nums("Access to a single drawing follows what its owner shared, with a person or with a team", "Access passes down: from a company to its teams, from a folder to what is in it", "The editor, search and export give the same answer for the same person and drawing"),
+        defends="a signed-in user opening a drawing that nobody shared with them", exposed="the web application, on the internet",
+        external="none", runs="the company's cloud account; an operations team of six", team="four teams of six developers",
+        changes=rows("More kinds of thing to share, such as comments and libraries | likely | this year", "Deeper nesting of folders and teams | likely | this year", "Rules that depend on the time of day or the device | unlikely | none", "A fixed set of three job titles replaces sharing | unlikely | none"),
+        term="share | to give a chosen person or team the right to view or edit one drawing or folder")),
+}
+EXTRA_LINES = ["callers", "checked at", "permission"]
+for _name, (_pattern, _line, _cls, _vals) in ACCESS.items():
+    CASES[_name] = (_pattern, _vals)
+    JUDGED_BY[_name] = {"read_line": _line, "expect_class": _cls, "extra_lines": EXTRA_LINES}
 CASES["cov-microservices"][1].update(stage="live for five years as one large application that all twelve teams change and release together once a week; it must keep working during the change",
                                       freedom="the application cannot be stopped for a rewrite; the change goes in while it stays in use", kept="the shop's behaviour for shoppers, and the payment and delivery connections",
                                       downtime="minutes for checkout; an hour for the other areas", notdefends="staff with production access acting in bad faith")

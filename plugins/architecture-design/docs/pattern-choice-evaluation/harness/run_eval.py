@@ -26,27 +26,40 @@ firm: <yes, or no and the input it depends on>
 """
 SKILL = "Follow the skill in ./skill for this: start with ./skill/SKILL.md; its reference files are under ./skill/references/.\n\n"
 FIELDS = ("structure", "data", "flows", "organisations", "channel edge", "getting there", "copies", "firm")
+EXTRA = {"callers": "callers: <how each kind of caller proves who it is>\n",
+         "checked at": "checked at: <where the system checks who the caller is>\n",
+         "permission": "permission: <what decides whether a caller may do a thing>\n"}
 
 
-def has_result(text: str) -> bool:
+def extra_lines(case: str) -> list[str]:
+    f = ROOT / "cases" / case / "case.json"
+    return list(json.loads(f.read_text()).get("extra_lines", [])) if f.exists() else []
+
+
+def task_for(case: str) -> str:
+    return TASK.replace("firm: <", "".join(EXTRA[x] for x in extra_lines(case)) + "firm: <")
+
+
+def has_result(text: str, extra: tuple[str, ...] | list[str] = ()) -> bool:
     tail = text[text.rfind("RESULT"):] if "RESULT" in text else ""
-    return all(f"{f}:" in tail for f in FIELDS)
+    return all(f"{f}:" in tail for f in (*FIELDS, *extra))
 
 
 def run_one(case: str, arm: str, n: int, model: str, timeout: int) -> str:
     rundir = ROOT / "runs" / case / arm / f"run-{n}"
     res = rundir / "result.json"
     resp = rundir / "response.md"
-    if res.exists() and resp.exists() and has_result(resp.read_text(encoding="utf-8")):
+    extra = extra_lines(case)
+    if res.exists() and resp.exists() and has_result(resp.read_text(encoding="utf-8"), extra):
         return f"{case} {arm} {n}: skip (done)"
     work = rundir / "work"
     (work / "docs" / "design").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "cases" / case / "inputs.md", work / "docs" / "design" / "architecture-inputs.md")
     skill = ROOT / "arms" / arm / "skill"
-    prompt = TASK
+    prompt = task_for(case)
     if skill.is_dir():
         shutil.copytree(skill, work / "skill", dirs_exist_ok=True)
-        prompt = SKILL + TASK
+        prompt = SKILL + task_for(case)
     t0 = time.time()
     try:
         p = subprocess.run(
@@ -67,7 +80,7 @@ def run_one(case: str, arm: str, n: int, model: str, timeout: int) -> str:
     resp.write_text(text, encoding="utf-8")
     u = d.get("usage") or {}
     tok = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens"))
-    ok = "ok" if (not d.get("is_error") and has_result(text)) else "NO RESULT BLOCK" if not d.get("is_error") else "ERROR"
+    ok = "ok" if (not d.get("is_error") and has_result(text, extra)) else "NO RESULT BLOCK" if not d.get("is_error") else "ERROR"
     return f"{case} {arm} {n}: {ok} turns={d.get('num_turns')} tokens={tok} out={u.get('output_tokens')} {time.time() - t0:.0f}s cost=${d.get('total_cost_usd', 0):.2f}"
 
 

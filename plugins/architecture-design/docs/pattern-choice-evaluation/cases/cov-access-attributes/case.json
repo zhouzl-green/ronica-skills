@@ -1,0 +1,11 @@
+{
+  "group": "coverage",
+  "expect_kind": "Rules over attributes",
+  "read_line": "permission",
+  "expect_class": "attribute-rules",
+  "extra_lines": [
+    "callers",
+    "checked at",
+    "permission"
+  ]
+}

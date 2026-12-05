@@ -9,7 +9,7 @@ You do not need to be an architect to use it. You need to know your product: who
 | Job | Use it when | Say something like | You get |
 | --- | --- | --- | --- |
 | 1. Collect the inputs | Before you design a system or a large change | "Collect the architecture inputs for the order system." | One page in your repository, `architecture-inputs.md`. Every fact on it names its source. A short list of questions for you is at the top |
-| 2. Choose a pattern | You ask "one service or several?", "do we need a queue?", "how do we keep customers apart?" | "Which architecture pattern fits the order system? Use the inputs page." | Two to four candidate shapes for each open question, one recommendation, and the reason each other shape was rejected. Once you have chosen, ask for the one-page record of the decision to hand to your manager or a reviewer |
+| 2. Choose a pattern | You ask "one service or several?", "do we need a queue?", "how do we keep customers apart?", "how do users and programs sign in, and who may do what?" | "Which architecture pattern fits the order system? Use the inputs page." | Two to four candidate shapes for each open question, one recommendation, and the reason each other shape was rejected. Once you have chosen, ask for the one-page record of the decision to hand to your manager or a reviewer |
 | 3. Draft the design | You need a design document, an RFC (a design proposal sent to others for comment) or an ADR (a short record of one decision) | "Write the architecture design for the order system." | Questions first, then the choice of structure, then an outline for you to approve, then the document |
 | 4. Review a design | Before a design review, of your document or someone else's | "Review docs/design/order-system.md before the design review." | Findings: where the design fails or is at risk, and what the document does not yet show. Nothing is changed |
 
@@ -131,6 +131,7 @@ Job 2 compares shapes from a catalogue, one file for each structural question. T
 | How do the parts, and outside systems, talk to each other? | In-process call; request and response; work queue; publish and subscribe; pull by polling; webhook; events over a connection you open; anti-corruption layer; transactional outbox; strangler fig |
 | How do long tasks, approvals and multi-step flows run? | Do the work in the request; job with a status; orchestration; choreography; saga; approval on a version; model proposes, code checks, person confirms |
 | How many copies run, and how are organisations kept apart? | Single node; standby copy; several stateless copies; serverless functions; several regions; installed at the customer; one copy per organisation; shared copy, tenant column; shared application, separate data |
+| Who may call what, and where is that checked? | API key; session kept by the server; token from an identity provider; check at the gateway; check on every call; roles; rules over attributes; relationships |
 
 Each "fits when", "costs" and "goes wrong when" line cites a published definition and a public case. The citations are in `skills/architecture-design/references/patterns/provenance/`, and a script checks that each one is there. The catalogue is not complete: the skill may add a shape it lacks and says so when it does.
 

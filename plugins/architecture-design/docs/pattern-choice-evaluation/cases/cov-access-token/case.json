@@ -1,0 +1,11 @@
+{
+  "group": "coverage",
+  "expect_kind": "Token from an identity provider",
+  "read_line": "callers",
+  "expect_class": "provider-token",
+  "extra_lines": [
+    "callers",
+    "checked at",
+    "permission"
+  ]
+}
