@@ -33,7 +33,7 @@ import unicodedata
 import urllib.request
 from dataclasses import dataclass, field
 
-CATALOGUE_FILES = ("structure.md", "data.md", "integration.md", "workflow.md", "deployment.md")
+CATALOGUE_FILES = ("structure.md", "data.md", "integration.md", "workflow.md", "deployment.md", "access.md")
 RULES_FILE = "combinations.md"
 PROVENANCE_DIR = "provenance"
 SOURCED_LINES = ("Fits when", "Costs", "Goes wrong when")
